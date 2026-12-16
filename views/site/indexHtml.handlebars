@@ -587,6 +587,17 @@
 
         .image-sliderObras { outline: 6px solid #fbf9f9; }
 
+        /* Vídeos empilhados no celular */
+        @media (max-width: 768px) {
+          .video-grid {
+            flex-direction: column !important;
+            width: 100% !important;
+            gap: 16px;
+          }
+          .video-grid .video-item {
+            width: 100%;
+          }
+        }
 </style>
 </head>
 <body>
@@ -664,90 +675,196 @@
         </div>
     </section>
     <!-- TREINAMENTO -->
-    <section class="treino" id="treina" style="height:auto;">
-        <div class="treino-title" ><span style="font-weight: 600;">Treinamento</span></div>
+<!-- =====================================================================
+     RaqSystem — Seção "Treinamento" com as 8 aulas em vídeo
+     Cole este bloco no lugar da seção Treinamento atual em
+     views/site/indexHtml.handlebars.
+     Tudo é independente (prefixo raq-aulas) e não mexe no resto do site.
+     Troque APENAS o data-base abaixo pelo endereço da pasta onde os
+     vídeos e capas foram enviados (ex.: DigitalOcean Spaces).
+     ===================================================================== -->
+<section id="treina" class="raq-aulas"
+         data-base="https://amelia.nyc3.cdn.digitaloceanspaces.com/raqsystem-aulas/">
 
-            <div class="list-container">
-                <div class="list-row" style="display: flex; align-items: center; gap: 10px;">
-                    <i class="icon">
-                        <img src="https://amelia.nyc3.digitaloceanspaces.com/88a635f3611ab75f7319_botton.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Caixa abaixo do aquecedor</span>
-                    <span class="hidden-code"></span>
-                </div>
-                <div class="list-row">
-                    <i class="icon">
-                          <img src="https://amelia.nyc3.digitaloceanspaces.com/4e06e7146f90573ec840_branco.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Caixa lado esquerdo do aquecedor(pentende)</span>
-                    <span class="hidden-code"></span>
-                </div>
-                <div class="list-row">
-                    <i class="icon">
-                         <img src="https://amelia.nyc3.digitaloceanspaces.com/4e06e7146f90573ec840_branco.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Caixa lado direito aquecedor (pentende)</span>
-                    <span class="hidden-code"></span>
-                </div>
-                <div class="list-row">
-                    <i class="icon">
-                       <img src="https://amelia.nyc3.digitaloceanspaces.com/29b05505156b14e312d2_teto.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Caixa no teto</span>
-                    <span class="hidden-code"></span>
-                </div>
-                <div class="list-row">
-                    <i class="icon">
-                       <img src="https://amelia.nyc3.digitaloceanspaces.com/77123cdaaa4cab17d731_1sistema.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Sistema com 1 aquecedor</span>
-                    <span class="hidden-code"></span>
-                </div>
-                <div class="list-row">
-                    <i class="icon">
-                          <img src="https://amelia.nyc3.digitaloceanspaces.com/ef61d08f8b0d1050624a_2sistema.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Sistema com 2 aquecedores</span>
-                    <span class="hidden-code"></span>
-                </div>
-                <div class="list-row">
-                    <i class="icon">
-                       <img src="https://amelia.nyc3.digitaloceanspaces.com/179bccd4a2a8680cc45a_error.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Error na recirculação</span>
-                    <span class="hidden-code"></span>
-                </div>
-                <div class="list-row">
-                    <i class="icon">
-                       <img src="https://amelia.nyc3.digitaloceanspaces.com/25ed3fea672650cb09ca_eletrica.png"
-                             style="margin-right:5px;width: 40px;height: auto;">
-                    </i>
-                    <span class="description">Elétrica</span>
-                    <span class="hidden-code"></span>
-                </div>
-          </div>
-        </div>
-    </section>
+  <div class="raq-aulas__topo">
+    <span class="raq-aulas__selo">Treinamento</span>
+    <h2>Aulas de instalação RaqSystem</h2>
+    <p>Oito aulas curtas mostrando, passo a passo, como instalar o sistema de recirculação em cada situação.</p>
+  </div>
+
+  <div class="raq-aulas__grade">
+    <button type="button" class="raq-aulas__card" data-aula="0">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_01_caixa_a_esquerda_capa.jpg" alt="Aula 1: Caixa da bomba à esquerda do aquecedor">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 1</b> Caixa da bomba à esquerda do aquecedor <i>3:20</i></span>
+    </button>
+    <button type="button" class="raq-aulas__card" data-aula="1">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_02_caixa_a_direita_capa.jpg" alt="Aula 2: Caixa da bomba à direita do aquecedor">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 2</b> Caixa da bomba à direita do aquecedor <i>3:45</i></span>
+    </button>
+    <button type="button" class="raq-aulas__card" data-aula="2">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_03_caixa_embaixo_da_bancada_capa.jpg" alt="Aula 3: Caixa da bomba embaixo da bancada">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 3</b> Caixa da bomba embaixo da bancada <i>4:12</i></span>
+    </button>
+    <button type="button" class="raq-aulas__card" data-aula="3">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_04_caixa_no_teto_capa.jpg" alt="Aula 4: Caixa da bomba no teto">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 4</b> Caixa da bomba no teto <i>4:28</i></span>
+    </button>
+    <button type="button" class="raq-aulas__card" data-aula="4">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_05_um_aquecedor_capa.jpg" alt="Aula 5: Projeto com um aquecedor para três suítes">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 5</b> Projeto com um aquecedor para três suítes <i>4:18</i></span>
+    </button>
+    <button type="button" class="raq-aulas__card" data-aula="5">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_06_erro_no_retorno_v2_capa.jpg" alt="Aula 6: Um erro comum na linha de retorno">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 6</b> Um erro comum na linha de retorno <i>5:50</i></span>
+    </button>
+    <button type="button" class="raq-aulas__card" data-aula="6">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_07_dois_aquecedores_capa.jpg" alt="Aula 7: Projeto com dois aquecedores">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 7</b> Projeto com dois aquecedores <i>6:10</i></span>
+    </button>
+    <button type="button" class="raq-aulas__card" data-aula="7">
+      <img loading="lazy" data-capa="capas/RaqSystem_aula_08_parte_eletrica_capa.jpg" alt="Aula 8: Parte elétrica">
+      <span class="raq-aulas__play" aria-hidden="true"></span>
+      <span class="raq-aulas__info"><b>Aula 8</b> Parte elétrica <i>4:27</i></span>
+    </button>
+  </div>
+
+  <!-- Janela do vídeo -->
+  <div class="raq-aulas__modal" hidden>
+    <div class="raq-aulas__caixa" role="dialog" aria-modal="true" aria-label="Aula em vídeo">
+      <div class="raq-aulas__barra">
+        <strong class="raq-aulas__titulo"></strong>
+        <button type="button" class="raq-aulas__fechar" aria-label="Fechar">&times;</button>
+      </div>
+      <video class="raq-aulas__video" controls playsinline preload="none"></video>
+      <div class="raq-aulas__nav">
+        <button type="button" class="raq-aulas__ant">&larr; Aula anterior</button>
+        <button type="button" class="raq-aulas__prox">Próxima aula &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .raq-aulas{--raq-verde:#32b34a;--raq-escuro:#042e1f;--raq-amarelo:#f5d46a;
+    padding:56px 16px;background:#f3f8f3;font-family:"Poppins",Arial,Helvetica,sans-serif;}
+  .raq-aulas *{box-sizing:border-box;}
+  .raq-aulas__topo{max-width:760px;margin:0 auto 28px;text-align:center;}
+  .raq-aulas__selo{display:inline-block;background:var(--raq-verde);color:#fff;font-size:12px;
+    letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;}
+  .raq-aulas__topo h2{color:var(--raq-escuro);font-size:28px;margin:12px 0 8px;}
+  .raq-aulas__topo p{color:#3d5a4b;font-size:16px;line-height:1.5;margin:0;}
+  .raq-aulas__grade{max-width:1180px;margin:0 auto;display:grid;gap:18px;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+  .raq-aulas__card{position:relative;display:block;padding:0;border:0;border-radius:12px;overflow:hidden;
+    background:var(--raq-escuro);cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.12);
+    transition:transform .2s,box-shadow .2s;}
+  .raq-aulas__card:hover,.raq-aulas__card:focus-visible{transform:translateY(-4px);
+    box-shadow:0 10px 24px rgba(0,0,0,.22);outline:none;}
+  .raq-aulas__card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;}
+  .raq-aulas__play{position:absolute;top:calc((100% - 64px)/2 - 26px);left:50%;width:52px;height:52px;
+    margin-left:-26px;border-radius:50%;background:rgba(50,179,74,.92);opacity:0;transition:opacity .2s;}
+  .raq-aulas__play::after{content:"";position:absolute;left:20px;top:15px;border-style:solid;
+    border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff;}
+  .raq-aulas__card:hover .raq-aulas__play,.raq-aulas__card:focus-visible .raq-aulas__play{opacity:1;}
+  .raq-aulas__info{display:block;min-height:64px;padding:10px 14px;color:#fff;font-size:14px;line-height:1.35;}
+  .raq-aulas__info b{color:var(--raq-amarelo);margin-right:4px;}
+  .raq-aulas__info i{float:right;font-style:normal;opacity:.7;font-size:12px;margin-left:8px;}
+
+  .raq-aulas__modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);
+    display:flex;align-items:center;justify-content:center;padding:16px;}
+  .raq-aulas__modal[hidden]{display:none;}
+  .raq-aulas__caixa{width:min(1000px,100%);background:#0b1f17;border-radius:12px;overflow:hidden;}
+  .raq-aulas__barra{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 14px;color:#fff;font-size:15px;}
+  .raq-aulas__fechar{background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;}
+  .raq-aulas__video{display:block;width:100%;aspect-ratio:16/9;background:#000;}
+  .raq-aulas__nav{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;}
+  .raq-aulas__nav button{background:var(--raq-verde);color:#fff;border:0;border-radius:6px;
+    padding:8px 14px;font-size:14px;cursor:pointer;}
+  .raq-aulas__nav button:disabled{opacity:.35;cursor:default;}
+  @media (max-width:560px){.raq-aulas__topo h2{font-size:22px;}.raq-aulas__nav button{font-size:13px;padding:8px 10px;}}
+</style>
+
+<script>
+(function(){
+  var secao = document.querySelector('.raq-aulas');
+  if(!secao) return;
+  var base = secao.getAttribute('data-base') || '';
+  var aulas = [
+    'RaqSystem_aula_01_caixa_a_esquerda',
+    'RaqSystem_aula_02_caixa_a_direita',
+    'RaqSystem_aula_03_caixa_embaixo_da_bancada',
+    'RaqSystem_aula_04_caixa_no_teto',
+    'RaqSystem_aula_05_um_aquecedor',
+    'RaqSystem_aula_06_erro_no_retorno_v2',
+    'RaqSystem_aula_07_dois_aquecedores',
+    'RaqSystem_aula_08_parte_eletrica'
+  ];
+  var cards = secao.querySelectorAll('.raq-aulas__card');
+  cards.forEach(function(c){ var img=c.querySelector('img'); img.src = base + img.getAttribute('data-capa'); });
+
+  var modal  = secao.querySelector('.raq-aulas__modal');
+  var video  = secao.querySelector('.raq-aulas__video');
+  var titulo = secao.querySelector('.raq-aulas__titulo');
+  var ant    = secao.querySelector('.raq-aulas__ant');
+  var prox   = secao.querySelector('.raq-aulas__prox');
+  var atual  = 0, origem = null;
+
+  function abrir(i){
+    atual = i;
+    var card = cards[i];
+    titulo.textContent = card.querySelector('img').alt;
+    video.poster = base + 'capas/' + aulas[i] + '_capa.jpg';
+    video.src    = base + 'videos/' + aulas[i] + '.mp4';
+    ant.disabled  = i === 0;
+    prox.disabled = i === aulas.length - 1;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var p = video.play(); if(p && p.catch) p.catch(function(){});
+    secao.querySelector('.raq-aulas__fechar').focus();
+  }
+  function fechar(){
+    video.pause(); video.removeAttribute('src'); video.load();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if(origem) origem.focus();
+  }
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){ origem = c; abrir(+c.getAttribute('data-aula')); });
+  });
+  secao.querySelector('.raq-aulas__fechar').addEventListener('click', fechar);
+  ant.addEventListener('click', function(){ if(atual>0) abrir(atual-1); });
+  prox.addEventListener('click', function(){ if(atual<aulas.length-1) abrir(atual+1); });
+  modal.addEventListener('click', function(e){ if(e.target === modal) fechar(); });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape') fechar();
+    if(e.key === 'ArrowRight' && e.target.tagName !== 'VIDEO') prox.click();
+    if(e.key === 'ArrowLeft'  && e.target.tagName !== 'VIDEO') ant.click();
+  });
+  video.addEventListener('ended', function(){ if(atual<aulas.length-1) prox.disabled=false; });
+})();
+</script>
     <!-- VÍDEOS -->
     <section class="videos" id="videos" style="height: auto;">
         <div class="videos-title"><span style="font-weight: 600;background-color:transparent;">Vídeos</span></div>
         <div class="video-grid" style="width: 100vw;display: flex;flex-direction: row;justify-content: space-between;">
             <div class="video-item" style="background-color:transparent;">
-                  <video width="100%" height="auto" controls>
+                  <video width="100%" height="auto" controls playsinline preload="metadata" poster="https://amelia.nyc3.cdn.digitaloceanspaces.com/raqsystem-aulas/capas/RaqSystem_video_animacao_capa.jpg">
                         <source src="https://amelia.nyc3.digitaloceanspaces.com/770dcd8891f6fec7537b_video_02.mp4" type="video/mp4">
                         Seu navegador não suporta vídeos.
                    </video>
             </div>
             <div class="video-item">
-                  <video width="100%" height="auto" controls>
-                        <source src="https://amelia.nyc3.digitaloceanspaces.com/b553b4ce40ce67dcda2d_eletrica_jorg.mp4" type="video/mp4">
+                  <video width="100%" height="auto" controls playsinline preload="metadata" poster="https://amelia.nyc3.cdn.digitaloceanspaces.com/raqsystem-aulas/capas/RaqSystem_como_funciona_capa.jpg">
+                        <source src="https://amelia.nyc3.cdn.digitaloceanspaces.com/raqsystem-aulas/videos/RaqSystem_como_funciona.mp4" type="video/mp4">
                         Seu navegador não suporta vídeos.
                   </video>
             </div>
@@ -851,69 +968,7 @@
     });
 </script>
 <!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
-<!-- CONTROLA O CLICK SOBRE A LISTA DE VÍDEOS  -->
-<script>
-const rows = document.querySelectorAll(".list-row");
-
-rows.forEach((row) => {
-  row.addEventListener("click", () => {
-    const hiddenCode = row.querySelector(".hidden-code");
-    if (hiddenCode.style.display === "none" || hiddenCode.style.display === "") {
-      hiddenCode.style.display = "block";
-    } else {
-      hiddenCode.style.display = "none";
-    }
-  });
-
-  const rows = document.querySelectorAll(".list-row");
-
-  for (let i = 0; i < rows.length; i++) {
-     rows[i].addEventListener("click", () => {
-            const hiddenCode = rows[i].querySelector(".hidden-code");
-
-            if (hiddenCode.style.display === "none" || hiddenCode.style.display === "") {
-               hiddenCode.style.display = "block";
-            } else {
-               hiddenCode.style.display = "none";
-            }
-
-            let imgrow;
-            if (i==0){
-                document.getElementById('btn_modal').click();
-                imgrow="https://amelia.nyc3.digitaloceanspaces.com/f400ff570276b1e8bf8c_03%20-%20CboxBottom.mp4";
-                document.getElementById('video-passa').src=imgrow;
-            }else if(i==1){
-                imgrow="";
-                document.getElementById('video-passa').src=imgrow;
-            }else if(i==2){
-                imgrow="";
-                document.getElementById('video-passa').src=imgrow;
-            }else if(i==3){
-                document.getElementById('btn_modal').click();
-                imgrow='https://amelia.nyc3.digitaloceanspaces.com/19e007bdbe146ccfced8_04%20-%20CboxTeto.mp4'
-                document.getElementById('video-passa').src=imgrow;
-            }else if(i==4){
-                document.getElementById('btn_modal').click();
-                imgrow='https://amelia.nyc3.digitaloceanspaces.com/c50d5da5f3b9f388d7c0_05%20-%201sistema.mp4'
-                document.getElementById('video-passa').src=imgrow;
-            }else if(i==5){
-                document.getElementById('btn_modal').click();
-                imgrow='https://amelia.nyc3.digitaloceanspaces.com/f484fe7363eb0abb0de7_07%20-%202sistema.mp4'
-                document.getElementById('video-passa').src=imgrow;
-            }else if(i==6){
-               document.getElementById('btn_modal').click();
-               imgrow='https://amelia.nyc3.digitaloceanspaces.com/e88b3a9be7d8b434b2f3_06%20-%20Erro%20retorno.mp4'
-               document.getElementById('video-passa').src=imgrow;
-            }else if(i==7){
-               document.getElementById('btn_modal').click();
-               imgrow='https://amelia.nyc3.digitaloceanspaces.com/f50843060067a542ed11_08%20-%20Eletrica.mp4'
-               document.getElementById('video-passa').src=imgrow;
-            }
-
-  });
-}
-});
-</script>
+<!-- (lista antiga do Treinamento removida: a nova seção .raq-aulas tem o próprio script) -->
 <!-- XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX -->
 <!-- MOSTRA O MODAL -->
 <script>
