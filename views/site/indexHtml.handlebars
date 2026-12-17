@@ -216,7 +216,6 @@
             width: 100%;
             padding: 10vw 0 10vw 0;
             border-bottom: .8px #0e9637 solid;
-            scroll-margin-top: 120px;
         }
         .videos-title {
             color: var(--azul);
@@ -371,17 +370,6 @@
 
             .icon img {
               max-width: 30px;
-            }
-
-            /* Vídeos empilhados no celular */
-            .video-grid {
-              flex-direction: column !important;
-              width: 94% !important;
-              gap: 6vw;
-            }
-
-            .video-item {
-              padding: 0;
             }
         }
     </style>
@@ -626,6 +614,7 @@
                 <a href="#empresa">Empresa</a>
                 <a href="#produto">Produto</a>
                 <a href="#treina" >Treinamento</a>
+                <a href="#croqui">Croqui</a>
                 <a href="#videos">Vídeo</a>
                 <a href="#obras">Obra</a>
                 <a href="#contato">Contato</a>
@@ -852,6 +841,18 @@
   video.addEventListener('ended', function(){ if(atual<aulas.length-1) prox.disabled=false; });
 })();
 </script>
+    <!-- CROQUI -->
+    <section id="croqui" style="background:#085337;padding:56px 16px;font-family:'Poppins',Arial,sans-serif;">
+      <div style="max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:28px;justify-content:space-between;">
+        <div style="flex:1 1 420px;color:#fff;">
+          <span style="display:inline-block;background:#32b34a;color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;">Para arquitetos, projetistas e clientes</span>
+          <h2 style="font-size:28px;margin:12px 0 10px;color:#fff;">Faça o croqui da sua distribuição</h2>
+          <p style="font-size:16px;line-height:1.55;margin:0;color:#e3f1e8;">Importe a planta do imóvel, marque o aquecedor, os pontos de consumo, a linha de água quente e o retorno. Depois baixe a imagem e envie pelo WhatsApp: a RaqSystem analisa o seu projeto.</p>
+        </div>
+        <a href="/public/croqui.html" target="_blank" rel="noopener"
+           style="flex:0 0 auto;background:#fed459;color:#063d28;font-weight:700;font-size:17px;text-decoration:none;padding:14px 26px;border-radius:8px;">Abrir a ferramenta de croqui &rarr;</a>
+      </div>
+    </section>
     <!-- VÍDEOS -->
     <section class="videos" id="videos" style="height: auto;">
         <div class="videos-title"><span style="font-weight: 600;background-color:transparent;">Vídeos</span></div>
